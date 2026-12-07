@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kunjungan Solok</title>
+<title>Kunjungan Padang</title>
 <meta name="theme-color" content="#1F4E78">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -41,7 +41,7 @@ main{max-width:560px;margin:0 auto;padding:14px 14px 40px}
 </style>
 </head>
 <body>
-<header><h1>Kunjungan Solok</h1><p>6 toko prioritas dulu · ketuk untuk buka titik di Maps</p></header>
+<header><h1>Kunjungan Padang</h1><p>9 toko · urut dari Lubuk Begalung · ketuk untuk buka titik di Maps</p></header>
 <main>
 <a id="go" class="go" href="#">Buka toko berikutnya</a>
 <p class="sub" id="sub"></p>
@@ -50,19 +50,18 @@ main{max-width:560px;margin:0 auto;padding:14px 14px 40px}
 </main>
 <script>
 const STORES=[
-{id:'SLK-YRS-SNR-004',n:'AHMAD ARIANDI',o:'',a:'Kota Solok',lat:-0.789643,lng:100.658179},
-{id:'SLK-FNU-ABA-001',n:'FAJRI NUR',o:'Hendra Defitri',a:'Kota Solok',lat:-0.789588,lng:100.658946},
-{id:'SLK-ARM-ADR-003',n:'ARMADI',o:'Roberto Akda Karisma',a:'Kota Solok',lat:-0.79258,lng:100.65851},
-{id:'SLK-DEM-NON-001',n:'DENI MOTOR',o:'Deni Saputra',a:'Kota Solok',lat:-0.793577,lng:100.659812},
-{id:'SLK-RAM-NON-001',n:'RA MOTOR',o:'Rovie Andilla',a:'Kabupaten Solok',lat:-0.853072,lng:100.690062},
-{id:'SLK-PMO-NON-001',n:'PEN MOTOR',o:'Pendika Alfitra',a:'Kabupaten Solok',lat:-0.930361,lng:100.622013},
-{id:'SLK-ASE-NON-001',n:'ASEAN MOTOR',o:'Markanedi',a:'Kabupaten Solok',lat:-0.862927,lng:100.647548},
-{id:'SLK-RIV-NON-001',n:'RIVA MOTOR',o:'Nanda Adiaksa',a:'Kabupaten Solok',lat:-0.81365,lng:100.68065},
-{id:'SLK-HLM-NON-001',n:'HALABAN MOTOR',o:'Alberd Julianda',a:'Kabupaten Solok',lat:-0.812188,lng:100.679831},
-{id:'SLK-JAL-ASR-002',n:'JALAL RAHMAT',o:'',a:'Kota Solok',lat:-0.799494,lng:100.665911}
+{id:'PDG-RKO-NON-001',n:'RIKO MOTOR',o:'Riko Rustam',a:'Kec. Lubuk Begalung',lat:-0.976995,lng:100.390872},
+{id:'PDG-RIM-NON-001',n:'RIZAL MOTOR',o:'Afrizal',a:'Kec. Lubuk Kilangan',lat:-0.94364,lng:100.43487},
+{id:'PDG-LEN-CV4-001',n:'LENTERA MOTOR',o:'Muhammad Yusuf',a:'Kec. Nanggalo',lat:-0.911908,lng:100.38044},
+{id:'PDG-IHM-IKM-002',n:'IHSAN MOTOR',o:'Jumaedil Rahmadani Ikhsan',a:'Kec. Kuranji',lat:-0.924851,lng:100.369413},
+{id:'PDG-ANM-CV1-001',n:'ANANDA MOTOR',o:'Mardiansyah',a:'Kec. Nanggalo',lat:-0.90695,lng:100.363669},
+{id:'PDG-KMJ-TRI-003',n:'CV. KENCANA MAKMUR JAYA',o:'',a:'Kec. Nanggalo',lat:-0.905431,lng:100.363591},
+{id:'PDG-KIM-CV3-001',n:'KI MOTOR',o:'Pajar Rizki',a:'Kec. Nanggalo',lat:-0.901999,lng:100.373578},
+{id:'PDG-BIM-NON-001',n:'BILBOY MOTOR 2',o:'Dodi Relkos',a:'Kec. Nanggalo',lat:-0.890792,lng:100.367187},
+{id:'PDG-ZZM-CV5-001',n:'ZIZENG MOTOR',o:'Ipil Zizeng Wahyudi',a:'Kec. Nanggalo',lat:-0.885197,lng:100.360231}
 ];
-const PRIORITAS=6;
-const KEY='kunjungan-solok-v1';
+const PRIORITAS=9;
+const KEY='kunjungan-padang-v1';
 let done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(e){}};
@@ -92,7 +91,7 @@ function render(){
     c.querySelector('.nav').href=pinUrl(s);
     const cb=c.querySelector('input');cb.checked=d;
     cb.onchange=()=>{cb.checked?done.add(s.id):done.delete(s.id);save();render();};
-    if(i===0||i===PRIORITAS){const t=document.createElement('div');t.className='grp';t.textContent=i===0?'Dikunjungi dulu (urutan Anda)':'Toko lainnya (belum dijadwalkan)';list.appendChild(t);}
+    if(i===0||i===PRIORITAS){const t=document.createElement('div');t.className='grp';t.textContent=i===0?'Urutan kunjungan (dari Lubuk Begalung)':'Toko lainnya (belum dijadwalkan)';list.appendChild(t);}
     list.appendChild(c);
   });
 }
